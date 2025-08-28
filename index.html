@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Web Development Course - Dot and Cross Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .company-name {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: slideInDown 1s ease-out;
+            letter-spacing: 2px;
+        }
+
+        .course-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .instructor {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Course Overview */
+        .course-overview {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideInCard 0.6s ease-out forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .overview-card:nth-child(1) { animation-delay: 0.1s; }
+        .overview-card:nth-child(2) { animation-delay: 0.2s; }
+        .overview-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideInCard {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Week Sections */
+        .week-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .week-section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .week-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .week-title {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .week-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .week-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Day Cards */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .day-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .day-title {
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .lesson-content h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .lesson-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .practice-section {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .home-task-section {
+            background: #fff5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .practice-section h5,
+        .home-task-section h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        /* Project Section */
+        .project-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 2rem;
+            }
+            
+            .course-title {
+                font-size: 1.5rem;
+            }
+            
+            .week-title {
+                font-size: 2rem;
+            }
+            
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="company-name">DOT AND CROSS TECHNOLOGY</h1>
+                <h2 class="course-title">Frontend Web Development Course</h2>
+                <p class="instructor">Instructor: Anas Yousaf</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Overview -->
+    <section class="course-overview">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #667eea; margin-bottom: 20px;">Course Overview</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto;">
+                Master frontend web development in 2 months with hands-on projects and daily practice
+            </p>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <span class="card-icon">⏱️</span>
+                    <h3 class="card-title">Duration</h3>
+                    <p>8 Weeks (2 Months)<br>Monday to Friday<br>Weekends Off</p>
+                </div>
+                <div class="overview-card">
+                    <span class="card-icon">🎯</span>
+                    <h3 class="card-title">Daily Structure</h3>
+                    <p>Theory & Practice<br>Class Questions<br>Home Assignments</p>
+                </div>
+                <div class="overview-card">
+                    <span class="card-icon">🚀</span>
+                    <h3 class="card-title">Final Outcome</h3>
+                    <p>Portfolio Website<br>5+ Projects<br>GitHub Pages Deployment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 1 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 1</h2>
+                <p class="week-subtitle">HTML Foundations</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">1</div>
+                        <h3 class="day-title">HTML Introduction & Structure</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>HTML basics and syntax</li>
+                            <li>Document structure (DOCTYPE, html, head, body)</li>
+                            <li>Basic tags (h1-h6, p, br, hr)</li>
+                            <li>Comments in HTML</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a simple webpage with headings, paragraphs, and line breaks about yourself.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a basic HTML page for your favorite movie with title, description, and release year.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">2</div>
+                        <h3 class="day-title">HTML Text Formatting & Links</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Text formatting (strong, em, mark, del, ins)</li>
+                            <li>Anchor tags and links</li>
+                            <li>Internal, external, and email links</li>
+                            <li>Target attributes</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a text with various formatting and add navigation links to different sections.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a simple navigation menu with links to your social media profiles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">3</div>
+                        <h3 class="day-title">Lists & Images</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Ordered lists (ol)</li>
+                            <li>Unordered lists (ul)</li>
+                            <li>Definition lists (dl)</li>
+                            <li>Image tags and attributes</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a recipe page with ingredient lists and cooking steps with images.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Make a photo gallery page with descriptions using lists and images.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">4</div>
+                        <h3 class="day-title">Tables & Forms Basics</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Table structure (table, tr, td, th)</li>
+                            <li>Table attributes</li>
+                            <li>Basic form elements</li>
+                            <li>Input types and labels</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a student grade table and a basic contact form.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a comparison table for mobile phones and a feedback form.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">5</div>
+                        <h3 class="day-title">Advanced Forms & Semantic HTML</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Advanced form inputs</li>
+                            <li>Semantic HTML5 tags</li>
+                            <li>Audio and video elements</li>
+                            <li>HTML validation</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build a complete registration form with validation and semantic structure.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a blog post layout using semantic HTML with embedded media.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 2 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 2</h2>
+                <p class="week-subtitle">CSS Fundamentals</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">6</div>
+                        <h3 class="day-title">CSS Introduction & Selectors</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>CSS syntax and structure</li>
+                            <li>Inline, internal, external CSS</li>
+                            <li>Basic selectors (element, class, ID)</li>
+                            <li>CSS specificity</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Style an HTML page using different selector types and CSS methods.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a styled version of your previous HTML projects with external CSS.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">7</div>
+                        <h3 class="day-title">Colors, Fonts & Text Styling</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Color properties (color, background-color)</li>
+                            <li>Font properties (font-family, size, weight)</li>
+                            <li>Text properties (alignment, decoration)</li>
+                            <li>Google Fonts integration</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Design a typography-focused webpage with different fonts and color schemes.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Style a news article page with proper typography and color hierarchy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">8</div>
+                        <h3 class="day-title">Box Model & Spacing</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>CSS Box Model concept</li>
+                            <li>Margin and padding</li>
+                            <li>Border properties</li>
+                            <li>Box-sizing property</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create cards with different spacing and border styles.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Design a product showcase page using the box model effectively.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">9</div>
+                        <h3 class="day-title">Layout with Flexbox</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Flexbox container properties</li>
+                            <li>Flex item properties</li>
+                            <li>Flex direction and wrap</li>
+                            <li>Justify and align properties</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build a flexible navigation bar and card layout using flexbox.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a responsive pricing table using flexbox layout.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">10</div>
+                        <h3 class="day-title">CSS Grid & Positioning</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>CSS Grid basics</li>
+                            <li>Grid template areas</li>
+                            <li>Position property (static, relative, absolute, fixed)</li>
+                            <li>Z-index and layering</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a complex layout using CSS Grid and positioned elements.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a magazine-style layout with overlapping elements and grid.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 3 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 3</h2>
+                <p class="week-subtitle">Advanced CSS & Responsive Design</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">11</div>
+                        <h3 class="day-title">Responsive Design & Media Queries</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Responsive design principles</li>
+                            <li>Viewport meta tag</li>
+                            <li>Media queries syntax</li>
+                            <li>Mobile-first approach</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Convert a desktop layout to responsive using media queries.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a fully responsive landing page for a restaurant.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">12</div>
+                        <h3 class="day-title">CSS Animations & Transitions</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>CSS transitions</li>
+                            <li>Transform property</li>
+                            <li>CSS animations and keyframes</li>
+                            <li>Animation timing functions</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create animated buttons and loading spinners.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build an animated portfolio gallery with hover effects.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">13</div>
+                        <h3 class="day-title">CSS Pseudo-classes & Pseudo-elements</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Pseudo-classes (:hover, :focus, :nth-child)</li>
+                            <li>Pseudo-elements (::before, ::after)</li>
+                            <li>CSS variables (custom properties)</li>
+                            <li>Advanced selectors</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create interactive forms with pseudo-classes and decorative elements.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Design a CSS-only accordion menu using pseudo-classes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">14</div>
+                        <h3 class="day-title">JavaScript Introduction</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>JavaScript basics and syntax</li>
+                            <li>Variables and data types</li>
+                            <li>Console.log and debugging</li>
+                            <li>Including JavaScript in HTML</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Write basic JavaScript to display user information in console.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a simple age calculator using JavaScript variables.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">15</div>
+                        <h3 class="day-title">JavaScript Functions & Events</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Functions declaration and expression</li>
+                            <li>Parameters and return values</li>
+                            <li>Event handling (click, submit)</li>
+                            <li>DOM basic introduction</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create interactive buttons that change page content.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a simple calculator with basic operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 4 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 4</h2>
+                <p class="week-subtitle">JavaScript DOM & Control Structures</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">16</div>
+                        <h3 class="day-title">DOM Manipulation</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>DOM selection methods</li>
+                            <li>Changing content and attributes</li>
+                            <li>Adding and removing elements</li>
+                            <li>Event listeners</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a dynamic to-do list with add/remove functionality.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build an image slider with previous/next buttons.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">17</div>
+                        <h3 class="day-title">Conditional Statements & Loops</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>If/else statements</li>
+                            <li>Switch statements</li>
+                            <li>For and while loops</li>
+                            <li>Array methods basics</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a grade calculator with different conditions.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a number guessing game with validation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">18</div>
+                        <h3 class="day-title">Arrays & Objects</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Array creation and methods</li>
+                            <li>Object properties and methods</li>
+                            <li>JSON basics</li>
+                            <li>Local storage introduction</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a student management system with arrays and objects.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a shopping cart with add/remove/total functionality.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">19</div>
+                        <h3 class="day-title">Form Validation & JavaScript</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Form validation techniques</li>
+                            <li>Regular expressions basics</li>
+                            <li>Error handling</li>
+                            <li>User feedback systems</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a contact form with complete validation.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a registration form with password strength checker.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">20</div>
+                        <h3 class="day-title">JavaScript Mini Projects</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Project planning and structure</li>
+                            <li>Combining HTML, CSS, and JavaScript</li>
+                            <li>Code organization</li>
+                            <li>Debugging techniques</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build a weather app interface with dummy data.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a digital clock with different time zones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 5 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 5</h2>
+                <p class="week-subtitle">Bootstrap Framework</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">21</div>
+                        <h3 class="day-title">Bootstrap Introduction & Grid System</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Bootstrap CDN integration</li>
+                            <li>Container, row, and column system</li>
+                            <li>Responsive grid classes</li>
+                            <li>Offset and nesting</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a responsive layout using Bootstrap grid system.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a multi-column blog layout with Bootstrap grid.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">22</div>
+                        <h3 class="day-title">Bootstrap Typography & Utilities</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Bootstrap typography classes</li>
+                            <li>Color and background utilities</li>
+                            <li>Spacing utilities (margin, padding)</li>
+                            <li>Display and positioning utilities</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Style a content page using Bootstrap utility classes.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a styled article page with proper typography and spacing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">23</div>
+                        <h3 class="day-title">Bootstrap Components</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Navigation components</li>
+                            <li>Cards and media objects</li>
+                            <li>Buttons and button groups</li>
+                            <li>Alerts and badges</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build a component-rich homepage using Bootstrap components.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a product showcase page with cards and navigation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">24</div>
+                        <h3 class="day-title">Bootstrap Forms & Tables</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Bootstrap form classes</li>
+                            <li>Form controls and validation</li>
+                            <li>Input groups and custom forms</li>
+                            <li>Bootstrap table classes</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a comprehensive contact form with Bootstrap styling.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a data table with search and sorting interface.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">25</div>
+                        <h3 class="day-title">Bootstrap JavaScript Components</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Modal dialogs</li>
+                            <li>Carousel/slider</li>
+                            <li>Collapse and accordion</li>
+                            <li>Tooltips and popovers</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create an interactive gallery with modal and carousel.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a FAQ page with Bootstrap accordion component.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 6 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 6</h2>
+                <p class="week-subtitle">jQuery & Advanced JavaScript</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">26</div>
+                        <h3 class="day-title">jQuery Introduction & Selectors</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>jQuery CDN and setup</li>
+                            <li>jQuery vs Vanilla JavaScript</li>
+                            <li>jQuery selectors and methods</li>
+                            <li>Document ready function</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Convert previous JavaScript projects to use jQuery syntax.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a dynamic content loader using jQuery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">27</div>
+                        <h3 class="day-title">jQuery DOM Manipulation & Events</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>jQuery DOM manipulation methods</li>
+                            <li>Event handling in jQuery</li>
+                            <li>Method chaining</li>
+                            <li>jQuery animations and effects</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build an interactive photo gallery with jQuery effects.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a smooth scrolling one-page website with jQuery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">28</div>
+                        <h3 class="day-title">jQuery UI & Plugins</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>jQuery UI components</li>
+                            <li>Datepicker and sliders</li>
+                            <li>Drag and drop functionality</li>
+                            <li>Popular jQuery plugins</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create an interactive booking form with jQuery UI.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a dashboard with draggable widgets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">29</div>
+                        <h3 class="day-title">AJAX with jQuery</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>AJAX concept and implementation</li>
+                            <li>jQuery AJAX methods</li>
+                            <li>Working with JSON data</li>
+                            <li>Error handling in AJAX</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create a weather app that fetches data from an API.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Build a quote generator using external API.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">30</div>
+                        <h3 class="day-title">Git & GitHub Introduction</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Version control concepts</li>
+                            <li>Git installation and setup</li>
+                            <li>Basic Git commands</li>
+                            <li>GitHub account creation</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Initialize a Git repository and make first commit.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Push all previous projects to GitHub repositories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 7 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 7</h2>
+                <p class="week-subtitle">GitHub Pages & Portfolio Development</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">31</div>
+                        <h3 class="day-title">GitHub Pages Deployment</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>GitHub Pages setup</li>
+                            <li>Custom domain configuration</li>
+                            <li>Repository organization</li>
+                            <li>Deployment workflows</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Deploy a static website using GitHub Pages.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Create a live demo of your best project on GitHub Pages.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">32</div>
+                        <h3 class="day-title">Portfolio Website Planning</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Portfolio structure and layout</li>
+                            <li>Content organization</li>
+                            <li>Design principles for portfolios</li>
+                            <li>User experience considerations</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Create wireframes and mockups for portfolio website.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Gather all content and assets for portfolio development.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">33</div>
+                        <h3 class="day-title">Portfolio Development - Part 1</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>HTML structure for portfolio</li>
+                            <li>Navigation and sections</li>
+                            <li>About section development</li>
+                            <li>Skills section with progress bars</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build the basic structure and about section of portfolio.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Complete the skills and education sections.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">34</div>
+                        <h3 class="day-title">Portfolio Development - Part 2</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Projects section with filtering</li>
+                            <li>Contact form integration</li>
+                            <li>Social media links</li>
+                            <li>Responsive design implementation</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Develop projects showcase and contact sections.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Add animations and finalize responsive design.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">35</div>
+                        <h3 class="day-title">Portfolio Enhancement & Testing</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Topics Covered:</h4>
+                        <ul>
+                            <li>Performance optimization</li>
+                            <li>Cross-browser testing</li>
+                            <li>SEO basics for portfolios</li>
+                            <li>Final touches and polish</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Test portfolio across different devices and browsers.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Deploy portfolio to GitHub Pages and share live link.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Week 8 -->
+    <section class="week-section animate-on-scroll">
+        <div class="container">
+            <div class="week-header">
+                <h2 class="week-title">Week 8</h2>
+                <p class="week-subtitle">Project Development & Showcase</p>
+            </div>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">36</div>
+                        <h3 class="day-title">E-commerce Landing Page Project</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Project Features:</h4>
+                        <ul>
+                            <li>Responsive product showcase</li>
+                            <li>Shopping cart functionality</li>
+                            <li>Interactive product filters</li>
+                            <li>Animated elements and transitions</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Plan and start development of e-commerce landing page.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Complete the product showcase and filtering system.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">37</div>
+                        <h3 class="day-title">Task Management App Project</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Project Features:</h4>
+                        <ul>
+                            <li>Add/edit/delete tasks</li>
+                            <li>Task status management</li>
+                            <li>Local storage integration</li>
+                            <li>Drag and drop functionality</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Build core functionality of task management system.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Add drag-drop feature and local storage persistence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">38</div>
+                        <h3 class="day-title">Weather Dashboard Project</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Project Features:</h4>
+                        <ul>
+                            <li>API integration for weather data</li>
+                            <li>Location-based weather</li>
+                            <li>5-day forecast display</li>
+                            <li>Interactive charts and graphs</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Integrate weather API and create dashboard layout.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Add forecast feature and visual enhancements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">39</div>
+                        <h3 class="day-title">Restaurant Website Project</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Project Features:</h4>
+                        <ul>
+                            <li>Multi-page restaurant website</li>
+                            <li>Menu with categories and filtering</li>
+                            <li>Reservation system</li>
+                            <li>Image gallery and testimonials</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Develop restaurant homepage and menu system.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Complete reservation form and gallery features.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">40</div>
+                        <h3 class="day-title">Final Project Showcase & Course Wrap-up</h3>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Final Day Activities:</h4>
+                        <ul>
+                            <li>Project presentations</li>
+                            <li>Code review and feedback</li>
+                            <li>Portfolio finalization</li>
+                            <li>Next steps and career guidance</li>
+                        </ul>
+                        <div class="practice-section">
+                            <h5>Class Practice:</h5>
+                            <p>Present all projects and demonstrate skills learned.</p>
+                        </div>
+                        <div class="home-task-section">
+                            <h5>Home Task:</h5>
+                            <p>Continue practicing and building more projects independently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Projects Section -->
+    <section class="project-section animate-on-scroll">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Final Portfolio Projects</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px;">Five comprehensive projects to showcase your frontend development skills</p>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3 style="margin-bottom: 15px;">🛒 E-commerce Landing Page</h3>
+                    <p>Responsive product showcase with shopping cart, filters, and animations</p>
+                </div>
+                <div class="project-card">
+                    <h3 style="margin-bottom: 15px;">📋 Task Management App</h3>
+                    <p>Interactive to-do application with drag-drop and local storage</p>
+                </div>
+                <div class="project-card">
+                    <h3 style="margin-bottom: 15px;">🌤️ Weather Dashboard</h3>
+                    <p>API-integrated weather app with forecasts and interactive charts</p>
+                </div>
+                <div class="project-card">
+                    <h3 style="margin-bottom: 15px;">🍽️ Restaurant Website</h3>
+                    <p>Multi-page restaurant site with menu, reservations, and gallery</p>
+                </div>
+                <div class="project-card">
+                    <h3 style="margin-bottom: 15px;">💼 Personal Portfolio</h3>
+                    <p>Professional portfolio website showcasing all your projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3 style="margin-bottom: 20px;">Ready to Start Your Frontend Journey?</h3>
+            <p style="margin-bottom: 10px;"><strong>Dot and Cross Technology</strong></p>
+            <p style="margin-bottom: 10px;">Instructor: <strong>Anas Yousaf</strong></p>
+            <p>Transform into a skilled frontend developer in just 2 months!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for any internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effect to cards
+        document.querySelectorAll('.day-card, .overview-card, .project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
